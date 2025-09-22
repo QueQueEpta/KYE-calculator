@@ -18,10 +18,10 @@ class HRCalculator {
         // Input fields
         this.inputs = {
             salary: document.getElementById('salary'),
-            currentDays: document.getElementById('currentDays'),
+            currentDays: document.getElementById('headerDaysCount'), // Теперь берем из заголовка
             recruiterSalary: document.getElementById('recruiterSalary'),
             operationalCosts: document.getElementById('operationalCosts'),
-            vacanciesCount: document.getElementById('vacanciesCount')
+            vacanciesCount: document.getElementById('vacanciesCount') // Оставляем оригинальное поле
         };
 
         // Display elements
@@ -32,7 +32,9 @@ class HRCalculator {
             aiHoursDisplay: document.getElementById('aiHoursDisplay'),
             vacancyIdleCostDisplay: document.getElementById('vacancyIdleCostDisplay'),
             recruiterSavingsDisplay: document.getElementById('recruiterSavingsDisplay'),
-            operationalSavingsDisplay: document.getElementById('operationalSavingsDisplay')
+            operationalSavingsDisplay: document.getElementById('operationalSavingsDisplay'),
+            headerVacancyCount: document.getElementById('headerVacancyCount'),
+            headerDaysCount: document.getElementById('headerDaysCount')
         };
 
         // UI elements
@@ -86,6 +88,13 @@ class HRCalculator {
             });
         }
 
+        // Real-time updates for vacancy count
+        if (this.inputs.vacanciesCount) {
+            this.inputs.vacanciesCount.addEventListener('input', () => {
+                this.updateYearlyEconomics();
+            });
+        }
+
         // Real-time updates for recruiter salary
         if (this.inputs.recruiterSalary) {
             this.inputs.recruiterSalary.addEventListener('input', () => {
@@ -120,6 +129,16 @@ class HRCalculator {
                         this.handleCalculate();
                     }
                 });
+                
+                // Format salary inputs with thousands separators
+                if (key === 'salary' || key === 'recruiterSalary' || key === 'operationalCosts') {
+                    input.addEventListener('blur', (e) => {
+                        const value = this.getInputValue(key);
+                        if (value > 0) {
+                            e.target.value = this.formatInputValue(value);
+                        }
+                    });
+                }
             }
         });
     }
@@ -130,6 +149,13 @@ class HRCalculator {
             const value = input.value;
             // Remove non-numeric characters except decimal point
             const cleaned = value.replace(/[^\d.,]/g, '');
+            if (cleaned !== value) {
+                input.value = cleaned;
+            }
+        } else if (input.type === 'text' && (input.id === 'salary' || input.id === 'recruiterSalary' || input.id === 'operationalCosts')) {
+            // Allow only digits and spaces for salary inputs
+            const value = input.value;
+            const cleaned = value.replace(/[^\d\s]/g, '');
             if (cleaned !== value) {
                 input.value = cleaned;
             }
@@ -148,6 +174,10 @@ class HRCalculator {
         return Math.max(0, value);
     }
 
+    formatInputValue(value) {
+        return new Intl.NumberFormat('ru-RU').format(value);
+    }
+
     formatNumber(number) {
         return new Intl.NumberFormat('ru-RU').format(Math.round(number));
     }
@@ -162,7 +192,7 @@ class HRCalculator {
         
         // КАЙ сокращает время найма на 70%
         const aiDays = Math.round(currentDays * 0.3);
-        const profitCoeff = 1.5; // Хардкод коэффициент
+        const profitCoeff = 1.2; // Хардкод коэффициент
 
         // Formula: (salary / 22) × (currentDays - aiDays) × profitCoeff
         const dailySalary = salary / 22;
@@ -193,8 +223,9 @@ class HRCalculator {
     calculateOperationalSavings() {
         const operationalCosts = this.getInputValue('operationalCosts');
         
-        // КАЙ снижает операционные расходы на 70%
-        const savingsRate = 0.7;
+        // КАЙ снижает операционные расходы на 99%
+        // Показываем экономию (99% от исходной суммы)
+        const savingsRate = 0.01;
         return operationalCosts * savingsRate;
     }
 
@@ -238,10 +269,13 @@ class HRCalculator {
             this.displays.aiHoursDisplay.textContent = aiHours;
         }
         
+        // Заголовок теперь обновляется автоматически через input поля
+        
         // Пересчитываем и обновляем экономию
         this.performCalculations();
         this.updateDisplaySavings();
     }
+
 
     updateDisplaySavings() {
         if (this.displays.vacancyIdleCostDisplay) {
