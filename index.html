@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор затрат на замещение вакансии</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Калькулятор экономии от HR-аналитики КАЙ</h1>
+            <p class="subtitle">Рассчитайте выгоду от сокращения времени найма до 70% с помощью КАЙ</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Блок 1: Стоимость простоя вакансии -->
+            <div class="card calculation-card">
+                <div class="card__header">
+                    <h3>💼 Стоимость простоя вакансии</h3>
+                </div>
+                <div class="card__body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="salary">Зарплата сотрудника (руб/мес)</label>
+                            <input type="number" id="salary" class="form-control" value="100000" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Стоимость простоя</label>
+                            <div class="calculation-info">
+                                <p>💡 КАЙ сокращает время найма на 70% (с <span id="currentDaysDisplay">60</span> до <span id="aiDaysDisplay">18</span> дней)</p>
+                                <p>💰 Стоимость простоя: <span id="vacancyIdleCostDisplay">0</span> ₽ на вакансию</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="currentDays">Текущее время найма (дней)</label>
+                            <input type="number" id="currentDays" class="form-control" value="60" min="1" required>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок 2: Стоимость рекрутера -->
+            <div class="card calculation-card">
+                <div class="card__header">
+                    <h3>👥 Стоимость рекрутера</h3>
+                </div>
+                <div class="card__body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="recruiterSalary">Зарплата рекрутера (руб/мес)</label>
+                            <input type="number" id="recruiterSalary" class="form-control" value="100000" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Расчет стоимости</label>
+                            <div class="calculation-info">
+                                <p>⏱️ Часов на вакансию: <span id="currentHoursDisplay">80</span> → <span id="aiHoursDisplay">24</span> часов</p>
+                                <p>💰 Стоимость рекрутера: <span id="recruiterSavingsDisplay">0</span> ₽ на вакансию</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок 3: Снижение операционных расходов -->
+            <div class="card calculation-card">
+                <div class="card__header">
+                    <h3>📊 Снижение операционных расходов</h3>
+                </div>
+                <div class="card__body">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="operationalCosts">Реклама/Интервью/Административные расходы (руб)</label>
+                            <input type="number" id="operationalCosts" class="form-control" value="25000" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Экономия</label>
+                            <div class="calculation-info">
+                                <p>💡 КАЙ снижает операционные расходы на 70%</p>
+                                <p>💰 Экономия: <span id="operationalSavingsDisplay">0</span> ₽ на вакансию</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Кнопка расчета -->
+            <div class="calculation-button-container">
+                <button id="calculateBtn" class="btn btn--primary btn--lg btn--full-width calculate-btn">
+                    🚀 Посчитать выгоду с КАЙ
+                </button>
+            </div>
+
+            <!-- Блок результатов -->
+            <div id="results" class="card results-card" style="display: none;">
+                <div class="card__header">
+                    <h3>📈 Результаты расчета</h3>
+                </div>
+                <div class="card__body">
+                    <div class="result-item">
+                        <span class="result-label">Экономия на 1 вакансию:</span>
+                        <span id="savingsPerVacancy" class="result-value">0 ₽</span>
+                    </div>
+                    
+                    <div class="vacancy-count-section">
+                        <div class="form-group">
+                            <label class="form-label" for="vacanciesCount">Количество вакансий в год:</label>
+                            <input type="number" id="vacanciesCount" class="form-control vacancy-count-input" value="50" min="1">
+                        </div>
+                    </div>
+                    
+                    <div class="result-item total-result">
+                        <span class="result-label">Годовая экономия:</span>
+                        <span id="yearlyEconomics" class="result-value total-value">0 ₽</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Справочная информация -->
+            <div class="info-section">
+                <div class="info-card">
+                    <p class="info-text">💡 По данным различных исследований, средняя стоимость найма составляет 2,5 зарплаты сотрудника</p>
+                </div>
+                <div class="info-card">
+                    <p class="info-text">🎯 КАЙ позволяет сократить эту стоимость на 25-30%</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+</html>
