@@ -26,10 +26,6 @@ class HRCalculator {
 
         // Display elements
         this.displays = {
-            currentDaysDisplay: document.getElementById('currentDaysDisplay'),
-            aiDaysDisplay: document.getElementById('aiDaysDisplay'),
-            currentHoursDisplay: document.getElementById('currentHoursDisplay'),
-            aiHoursDisplay: document.getElementById('aiHoursDisplay'),
             vacancyIdleCostDisplay: document.getElementById('vacancyIdleCostDisplay'),
             recruiterSavingsDisplay: document.getElementById('recruiterSavingsDisplay'),
             operationalSavingsDisplay: document.getElementById('operationalSavingsDisplay'),
@@ -250,27 +246,6 @@ class HRCalculator {
     }
 
     updateDisplayElements() {
-        const currentDays = this.getInputValue('currentDays');
-        const aiDays = Math.round(currentDays * 0.3);
-        const currentHours = currentDays * 8;
-        const aiHours = Math.round(currentHours * 0.3);
-        
-        // Обновляем отображаемые значения
-        if (this.displays.currentDaysDisplay) {
-            this.displays.currentDaysDisplay.textContent = currentDays;
-        }
-        if (this.displays.aiDaysDisplay) {
-            this.displays.aiDaysDisplay.textContent = aiDays;
-        }
-        if (this.displays.currentHoursDisplay) {
-            this.displays.currentHoursDisplay.textContent = currentHours;
-        }
-        if (this.displays.aiHoursDisplay) {
-            this.displays.aiHoursDisplay.textContent = aiHours;
-        }
-        
-        // Заголовок теперь обновляется автоматически через input поля
-        
         // Пересчитываем и обновляем экономию
         this.performCalculations();
         this.updateDisplaySavings();
